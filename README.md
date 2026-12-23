@@ -1,45 +1,147 @@
-# 人物蒸馏 · 全品类中文编剧
+# 人物蒸馏 · 两个版本的中文编剧助手
 
-**给 Codex 一句话，写出一场能拍的戏。** 你也可以给它一段访谈，让它找出一个人做决定时看重什么，再用这些判断方法分析新问题。
+**当前分支是商业剧情创作版（commercial）。** 两版都可以单独使用，也可以装在同一台电脑上。只要能在 Codex 里发消息，就可以照下面的步骤开始。
 
-这个项目是一套供 Codex 读取的写作和分析说明，叫作 **Skill（技能）**。安装后，你在 Codex 对话框里用中文提要求，就能拿到剧本、大纲、改稿或人物分析。生成视频、配音和剪辑需要另外的工具。
+| 你想做什么 | 选哪个版本 | 在 Codex 里输入 | 手动下载 |
+| --- | --- | --- | --- |
+| 写原创短剧、漫剧、电影，拆解人物动机，检查伏笔和台词 | [剧情创作版](https://github.com/ZHIXIAO-XJY/persona-distill/tree/main) | `$persona-distill` | [剧情版 ZIP](https://github.com/ZHIXIAO-XJY/persona-distill/archive/refs/heads/main.zip) |
+| 拿到一款商品，想评品、找购买顾虑、写视频号或抖音带货剧本 | [商业剧情创作版](https://github.com/ZHIXIAO-XJY/persona-distill/tree/commercial) | `$persona-distill-commercial` | [商业版 ZIP](https://github.com/ZHIXIAO-XJY/persona-distill/archive/refs/heads/commercial.zip) |
 
-[第一次安装](#第一次安装) · [跟着写第一集](#跟着写第一集) · [复制提问示例](#复制提问示例) · [手动安装](#手动安装) · [常见问题](#常见问题)
+[安装和验证](#安装和验证) · [剧情版实操](#跟着写第一集) · [商业版实操](#从一件商品到拍摄稿) · [手动安装](#手动安装) · [常见问题](#常见问题) · [来源与许可](#来源与许可)
 
-想先看成品？打开 [四个原创示例](references/scenes.md)，看看家庭短剧、AI 漫剧、悬疑改稿和无对白广告分别怎么写。
+## 用同一个故事看区别
 
-## 第一次安装
+**剧情创作版**写一对母女赶早市。女儿总觉得母亲丢三落四，临出门才发现自己忘了工牌。重点是两个人如何从彼此嫌弃到互相照顾。[读四个完整或片段示例](references/scenes.md)。
 
-准备一台能打开 Codex 并正常发送消息的电脑。还没用过 Codex，可以先看 [Codex 入门指南](https://developers.openai.com/codex/quickstart/)。下面的安装方式只需选一种。**已经装过的读者可以直接跳到第 3 步。**
+**商业剧情创作版**给同一场戏加入一只可折叠购物袋。母亲不用它，因为上次打开就收不回去。回家卸完菜，她自己把袋子翻进小兜，第二天出门主动带上。在这版里，观众既看见母女的关系，也能判断袋子收起来到底麻不麻烦。
 
-### 第 1 步　打开 Codex，新建一个对话
+| 能力 | 剧情创作版 | 商业剧情创作版 |
+| --- | --- | --- |
+| 访谈提炼、人物模拟、七位创作者的方法、八项审稿 | 包含 | 包含 |
+| 大纲、分集、反转、人物关系、对白与改稿 | 包含 | 包含 |
+| 普通品牌故事、无对白创意短片 | 支持 | 支持，可追加商品核对 |
+| 商品事实、购买异议、卖点演示、价格与引导 | 以故事创意为主 | 有专门的提案和核对流程 |
+| 完整带货拍摄稿 | 按要求写场景和动作 | 逐句表演提示、时长表、道具连续性、拍前待确认项 |
+| 未指定时长时 | 普通短剧先写约 60 秒 | 带货短剧先按约 3 分钟，普通短剧仍按约 60 秒 |
 
-下面灰色框里的文字都发到 **Codex 的聊天输入框**。不用打开命令行，不用在 GitHub 上留言，也不用先下载压缩包。
+Skill 是 Codex 可以读取的一套写作说明。你会得到文字稿、分析或制作提示词。配音、生成画面和剪辑需要另外的工具。首次使用 Codex 可先看 [入门指南](https://developers.openai.com/codex/quickstart/)。
 
-### 第 2 步　复制整段安装请求并发送
+## 安装和验证
+
+**选一段复制到 Codex 的聊天输入框，发送后等它回复。** 不需要在 GitHub 留言，不需要打开终端。想同时装两版，就分两次发送。原来已装剧情版的读者只需装商业版。
+
+### 安装剧情创作版
 
 ```text
-$skill-installer 请从 https://github.com/ZHIXIAO-XJY/persona-distill 安装技能。
-仓库分支是 main，SKILL.md 在仓库根目录，安装路径参数用 .，技能名称用 persona-distill。
-安装后请告诉我保存位置，并检查 SKILL.md、agents/openai.yaml 和 references/writing.md 是否存在。
-如果已有同名技能，请先告诉我位置，保留原文件。
+$skill-installer 请安装 GitHub 仓库 ZHIXIAO-XJY/persona-distill 的剧情创作版。
+安装参数为 --repo ZHIXIAO-XJY/persona-distill --ref main --path . --name persona-distill
+请报告保存位置。若目标已存在，保留原文件并告诉我当前版本。
 ```
 
-等 Codex 返回安装结果。记下它报告的文件夹位置，以后更新时会用到。如果提示已存在，先做下一步验证。如果安装失败，可以改用[手动安装](#手动安装)。
-
-### 第 3 步 确认技能能用
-
-在 Codex 新开对话，输入 `$persona-distill`。如果出现技能候选，选择「人物蒸馏」。也可以直接发送下面的测试消息，保留开头的 `$`。
+### 安装商业剧情创作版
 
 ```text
-$persona-distill 请读取本技能的 references/scenes.md，告诉我第一部家庭短剧的片名、人物和开场动作。找不到文件就直接说明，不要猜。
+$skill-installer 请安装 GitHub 仓库 ZHIXIAO-XJY/persona-distill 的商业剧情创作版。
+安装参数为 --repo ZHIXIAO-XJY/persona-distill --ref commercial --path . --name persona-distill-commercial
+请确认 SKILL.md 里的 name 是 persona-distill-commercial，并检查 references/commerce.md 和 references/production.md。
+保留已有的 persona-distill，若商业版也已存在请先报告路径。
 ```
 
-**对照答案**　片名是《周三不行》，人物是母亲和女儿。开场有人在冰箱上的接娃表里划掉了周三。能选到技能、读到示例并答对这些细节，就可以开始写了。
+两版的文件都在各自分支的最外层，因此路径统一填英文句点 `.`。**分支选内容，名称定安装目录。** 只换名称而忘记 `--ref commercial` 会下载到剧情版。
 
-如果看不到技能，完全退出 Codex 再打开。仍然找不到时，查看[常见问题](#常见问题)。
+### 确认装对了
+
+在 Codex 新建对话，输入 `$` 后选择对应的技能，或直接发送下面对应的测试。没有显示就完全退出 Codex 再打开。
+
+```text
+$persona-distill 读取你所在目录的 SKILL.md 和 references/scenes.md。告诉我技能名称、第一部家庭短剧的片名和开场动作。读不到请说明。
+```
+
+剧情版应该读出 `persona-distill` 和《周三不行》，开场有人在冰箱的接娃表上划掉了周三。
+
+```text
+$persona-distill-commercial 读取你所在目录的 SKILL.md 和 references/production.md。说出技能名称、三分钟与五分钟模板各有几段。不要猜测。
+```
+
+商业版应读出 `persona-distill-commercial`，三分钟 **10 段**，五分钟 **13 段**。两版都装好后，在消息开头写出对应调用名就能切换，不需要反复安装。
+
+## 从一件商品到拍摄稿
+
+想直接写稿可以跳到第三步。想先挑故事，就按顺序在同一个对话里发。示例只假设购物袋能翻折收进自带小兜，不假设它防水、承重多少或正在打折。
+
+### 第一步　看这个商品适不适合拍
+
+```text
+$persona-distill-commercial 我想在视频号卖一款购物袋，给经常赶集的中老年人看。
+已确认它可以翻折收进自带小兜，其他参数、价格和优惠暂未确定。
+先别写剧本。请列出已知事实、需要我补的资料、用户为什么需要它、为什么还会犹豫。
+最后推荐一个能在镜头里验证的动作，并说说这款商品最难拍的地方。
+```
+
+你可以把商品照片、包装文字或官方商品页一起发来。缺失的数字保留为【待填】。拿到资料后继续补充，避免让演员说出未经确认的价格。
+
+### 第二步　只选方向
+
+```text
+$persona-distill-commercial 沿用刚才的购物袋。给三个不同人物关系的方向，先不写全稿。
+每个方向要有标题、一句话故事、前8秒的动作和台词、双方为什么争、
+购买顾虑和验证动作、记忆点、适合的人群与平台。最后推荐一个，说明原因。
+```
+
+可能得到的方向如下。三个故事都只回答一个问题，袋子用完到底好不好收。
+
+| 方向 | 开场 | 验证方式 |
+| --- | --- | --- |
+| 母女《你也忘了》 | 女儿拎着袋子追到门口。母亲反问“上回你叠的，我用完怎么办？” | 母亲卸完菜自己收袋，次日主动带走 |
+| 夫妻《先别帮我》 | 丈夫伸手接过空袋，妻子把他的手挡了回去 | 镜头跟住妻子的双手，完整拍一次收纳 |
+| 邻居《还你一个大包》 | 邻居借走一个小布包，却拎着摊开的大袋子来还 | 物主只在旁边指点，邻居自己找到小兜并翻回去 |
+
+### 第三步　写成可排练的完整剧本
+
+```text
+$persona-distill-commercial 直接写《你也忘了》。商品是能翻折收进自带小兜的购物袋。
+视频号，3分钟，母女两人，玄关和厨房，温情轻喜剧。母亲怕收不回去，女儿怕上班迟到。
+前三秒出异常，八秒内明确矛盾。让母亲卸完菜亲手试，不用别人替她完成。
+逐段写时间和情绪变化，每句标明语气、表情和动作。结尾回收女儿忘带工牌的细节。
+不报价格、不编优惠、不加字幕。末尾最多一次自然引导。请给我完整的 Markdown 拍摄稿。
+```
+
+**成稿里的一小段可能这样写。** 括号里的内容给演员排练，不需要念出来。
+
+> **00:00–00:08　玄关**<br>
+> 女儿侧身挡在门口，鞋柜上的工牌露出一角。<br>
+> 【女儿】（着急，压着嗓子）“妈，袋子又忘啦？”<br>
+> 眉头皱起，提起鞋柜旁的布袋。<br>
+> 【母亲】（不服，轻声反问）“上回你叠的，我用完就收不回去。”<br>
+> 挑眉，伸手接袋。
+
+完整稿可以包括商品事实表、人物服装与道具表、分段剧本、情绪曲线、待确认事项。做 AI 短剧时加一句“请为每个角色提供正面、侧面、背面和面部特写的中英四视图提示词”。只想排练就加一句“只给我正文，不要制作附录”。
+
+### 第四步　审稿、压缩和换品
+
+下面三条按需要选一条。
+
+```text
+审上一稿。删掉商品后，人物之间还剩什么矛盾？换成无关商品后，哪个动作拍不成？
+逐项指出重复叫卖、没有证据的说法、道具穿帮和时长问题，标出秒数，给出替换片段。
+```
+
+```text
+把我附上的5分钟剧本压到3分钟。保留核心矛盾、怀疑者亲手验证和结尾回扣。
+先删重复问答与群戏，再重排时间，检查从0秒到180秒有没有断档。同步修改附录段号。
+```
+
+```text
+只保留原稿中的母女关系和家庭场景，商品换成我提供的新产品。
+重新核对购买顾虑和演示动作。清除旧品的名称、规格、价格、使用动作和提示词。
+先告诉我还缺哪些依据，不要沿用旧品的效果描述。
+```
+
+开拍前请核实商品版本、使用条件、价格和活动有效期。剧情演示不能替代检测结果或真实用户证言。广告表达检查只用于筛查风险，不能保证平台过审。详见 [剧情带货方法](https://github.com/ZHIXIAO-XJY/persona-distill/blob/commercial/references/commerce.md) 和 [表演稿与核对表](https://github.com/ZHIXIAO-XJY/persona-distill/blob/commercial/references/production.md)。
 
 ## 跟着写第一集
+
+这一节用剧情创作版演示。只装了商业版也可以把调用名替换为 `$persona-distill-commercial`，注明“纯剧情，不植入产品”。
 
 下面三段话**按顺序发在同一个对话里**。先发第一段，等回复后再发下一段。这样可以沿用上一稿的人物和设定。
 
@@ -143,61 +245,71 @@ $persona-distill 我附上了三篇导演访谈。用前两篇分析他如何选
 
 进一步阅读 [八项审稿方法](references/writing.md) 和 [题材选择表](references/genres.md)。
 
+
 ## 手动安装
 
-**前面已经验证成功就跳过这一节。** 自动安装失败时，按以下步骤把完整文件夹放到 [Codex 用户技能目录](https://developers.openai.com/codex/skills/)。
+已经通过上面的测试就跳过本节。自动安装失败时，可以自行下载和解压，任选一版或分别下载两版。
 
-1. 点击 [下载 ZIP](https://github.com/ZHIXIAO-XJY/persona-distill/archive/refs/heads/main.zip)，下载完成后解压。
-2. 打开解压后的文件夹。找到能同时看见 `SKILL.md`、`agents` 和 `references` 的那一层，把这一层文件夹从 `persona-distill-main` 改名为 `persona-distill`。
-3. 按下表打开目标位置。找不到文件夹时，从用户主目录开始依次创建 `.agents` 和里面的 `skills`。
-4. 把整个 `persona-distill` 文件夹放进 `skills`。如果已有同名目录，先备份到技能目录以外的位置。
-5. 重新打开 Codex，回到[第 3 步](#第-3-步-确认技能能用)验证。
+| 版本 | 下载 | 解压后通常叫 | 改名为 |
+| --- | --- | --- | --- |
+| 剧情创作版 | [下载 main](https://github.com/ZHIXIAO-XJY/persona-distill/archive/refs/heads/main.zip) | `persona-distill-main` | `persona-distill` |
+| 商业剧情创作版 | [下载 commercial](https://github.com/ZHIXIAO-XJY/persona-distill/archive/refs/heads/commercial.zip) | `persona-distill-commercial` | `persona-distill-commercial` |
+
+1. 解压后找到能同时看到 `SKILL.md`、`agents` 和 `references` 的那层文件夹，按表格改名。不要只复制一个文件。
+2. 参照下表打开 [Codex 用户技能目录](https://developers.openai.com/codex/skills/)。如果还没有这个目录，在用户主目录中依次创建 `.agents` 和其中的 `skills`。
+3. 把刚才的文件夹放入 `skills`。如果同名目录已经存在，先看下方的更新说明。两版放在同一级，避免把一个塞进另一个里面。
+4. 重启 Codex，按[验证步骤](#确认装对了)分别测试。
 
 | 系统 | 怎么打开目标位置 |
 | --- | --- |
 | Windows | 按 Win + R，输入 `%USERPROFILE%\.agents\skills`，回车。需要新建目录时先打开 `%USERPROFILE%`。 |
-| macOS | 在访达按 Shift + Command + G，输入 `~/.agents/skills`。需要新建目录时先打开 `~/`，按 Command + Shift + . 显示隐藏项目。 |
+| macOS | 在访达按 Shift + Command + G，输入 `~/.agents/skills`。可用 Command + Shift + . 显示隐藏项目。 |
 | Linux | 在文件管理器打开主目录，按 Ctrl + H 显示隐藏文件，进入 `.agents/skills`。 |
 
-检查目录层级。展开一次 `persona-distill` 就应该看见 `SKILL.md`。
+同时装两版时，关键文件的位置如下。目录里还有其他参考文件，请一起保留。
 
 ```text
-.agents/
-└── skills/
-    └── persona-distill/
-        ├── SKILL.md
-        ├── agents/
-        │   └── openai.yaml
-        └── references/
-            ├── writing.md
-            ├── scenes.md
-            └── …其他参考文件
+skills/
+├── persona-distill/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   └── references/scenes.md
+└── persona-distill-commercial/
+    ├── SKILL.md
+    ├── agents/openai.yaml
+    ├── references/commerce.md
+    └── references/production.md
 ```
 
-自动安装的位置可能是 `~/.codex/skills/` 或自定义的 `CODEX_HOME` 下的 `skills/`。以安装时返回的路径为准。已经能正常调用就保留原位置。
+自动安装位置也可能是 `~/.codex/skills/` 或自定义的 `CODEX_HOME` 下的 `skills/`。以安装时返回的路径为准，不用再往另一处复制。
 
 ## 常见问题
 
 | 遇到的情况 | 怎么处理 |
 | --- | --- |
-| 点击 GitHub 的 Star 或下载 ZIP 后，Codex 里没有技能 | Star 用来收藏。下载后还需要解压并完成手动安装，或者直接使用第 2 步的安装请求。 |
-| 提示找不到 SKILL.md | 检查是否多套了一层 `persona-distill-main`。用安装助手时，仓库内路径填英文句点 `.`，名称填 `persona-distill`。 |
-| 提示 already exists 或目标目录已存在 | 先验证现有版本。要升级时按下方步骤操作，避免覆盖个人改动。 |
-| 能读到 SKILL.md，却找不到示例 | 检查同级的 `references/scenes.md`。只复制入口文件会缺少参考材料。 |
-| 输入技能名没有反应 | 确认使用半角 `$` 和英文短横线，完整写成 `$persona-distill`。重启 Codex 后再试，检查是否在多个位置安装了同名版本。 |
-| 只想看剧本，却收到很多分析 | 在消息末尾加“只给成稿，按时间段写画面、动作和对白”。 |
-| 没有联网能查人物吗？ | 已安装的技能包含[女娲目录快照](references/awesome-nuwa.md)。扩展目录和外部仓库原文需要联网。也可以直接提供材料。 |
-| 新开对话后怎么接着写？ | 把上一集剧本、人物设定和未解伏笔一起发到新对话，说明从哪一集开始。 |
+| 我只想用商业版，要先装剧情版吗？ | 不用。商业版自带通用编剧和人物蒸馏资料。两版共享创作基础，可以独立安装。 |
+| 商业版需要付费吗？ | 这里的“商业”指商品剧情创作场景。两版都公开下载，使用 Codex 等服务产生的费用由对应服务决定。 |
+| 为什么首页只看到一个 SKILL.md？ | GitHub 每次显示一个分支。点击顶部的版本链接，或在文件列表上方把分支从 main 切到 commercial。下载时优先使用上面的专属 ZIP。 |
+| 明明装了商业版，却找不到带货方法 | 打开安装目录的 SKILL.md，确认第二行是 `name: persona-distill-commercial`。若只有目录名变了，按 commercial 分支重新安装。 |
+| 提示找不到 SKILL.md | 检查是否多套了一层文件夹，两版仓库内路径都填英文句点 `.`。 |
+| 提示 already exists | 先验证现有版本。要升级时按下方步骤操作，避免覆盖个人改动。 |
+| 两版都在，怎么避免选错？ | 写故事用 `$persona-distill`，处理商品用 `$persona-distill-commercial`。用英文半角符号，两者可在同一对话中切换。 |
+| 只想看剧本，不想看分析 | 加一句“只给成稿，按时间段写画面、动作和对白”。只要方向就说“给三个方向，到这里停下”。 |
+| 价格和包装还没确定怎么办？ | 先写不依赖这些信息的情节，要求把未确认项单列在拍摄提醒里，不要让演员念出来。 |
+| 没有联网能查人物吗？ | 已安装的技能含[女娲目录快照](references/awesome-nuwa.md)。扩展目录与外部仓库原文需要联网，也可以提供自己的材料。 |
+| 新开对话后怎么接着写？ | 带上上一稿、已经确认的产品事实、人物设定和未解伏笔，说明从哪一场继续。 |
 
-### 更新与卸载
+### 更新、迁移和卸载
 
-- **更新**　先备份现有 `persona-distill` 文件夹到技能目录以外的位置，再将旧版移出技能目录。用原安装方式装入新版，验证后再合并自己的改动。
-- **卸载**　将安装时记录的 `persona-distill` 文件夹移出技能目录，重启 Codex。保留其他技能和自己的剧本文件。
-- **反馈**　到 [Issues](https://github.com/ZHIXIAO-XJY/persona-distill/issues) 说明操作系统、安装方式、卡在哪一步和报错原文。公开截图前遮住用户名、私人路径和未公开的剧本。
+- **已有公开剧情版**　原来的 `main` 分支和 `$persona-distill` 调用名保留。想增加带货功能时单独安装商业版。
+- **曾装过早期融合包**　若 `persona-distill` 目录中已有 `references/commerce.md`，先将这份旧包完整备份到技能目录之外。想使用两套独立名称时，移出旧包，按上方两段请求分别安装。保留并手动合并自己的改动，单改文件夹名不会更新技能内部名称。
+- **只更新其中一版**　备份并移出要更新的文件夹，重新发送对应版本的安装请求，核对名称和验证结果。另一版无需动。
+- **卸载**　把对应的文件夹移出技能目录，重新打开 Codex。保留自己的剧本和其他技能。
+- **反馈**　到 [Issues](https://github.com/ZHIXIAO-XJY/persona-distill/issues) 说明版本、系统、安装方式、出错步骤和报错原文。公开截图前遮住私人路径、客户资料和未发布的剧本。
 
 ## 来源与许可
 
-本项目新增内容采用 [MIT 许可](LICENSE)。下列资料保留各自的来源和许可。
+商业版融合了作者自有的 duanju-daohuo-script 剧情带货方法。两版新增内容采用 [MIT 许可](LICENSE)。下列资料保留各自的来源和许可。
 
 - [花叔的女娲](https://github.com/alchaincyf/nuwa-skill/tree/855bb9dae7b23c11fc2ccbfe616ec0ca78c06efa) 提供诊断、采集、提炼、模板、验证和特殊情况六份参考文档。见 [原 MIT 许可](references/LICENSE)。
 - [Awesome Nuwa](https://github.com/nuwa-skills/awesome-nuwa/tree/ffa49b1f169c830b210d0ecaf773c7e3f75c79f0) 提供 [人物目录快照](references/awesome-nuwa.md)。见 [原 MIT 许可](references/awesome-nuwa-LICENSE)。
